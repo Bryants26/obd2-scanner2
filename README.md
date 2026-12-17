@@ -26,7 +26,19 @@ and looks across all codes for a likely common root cause.
 - **Demo car mode:** try the app without a car or adapter
 - **Log tab:** raw adapter traffic and a manual command box for advanced users
 
-## Install on your phone
+## Web version (no install)
+
+Open **https://bryants26.github.io/obd2-scanner2/** in **Google Chrome** on your Android phone.
+
+- Works with **Bluetooth LE** adapters (Vgate iCar Pro BLE, Veepeak OBDCheck BLE, OBDLink CX and similar).
+  Don't pair a BLE adapter in phone Settings; tap **Connect Bluetooth LE adapter** and pick it from Chrome's list.
+- Classic Bluetooth adapters (the paired, PIN 1234 kind) usually can't be reached from a web page. Use the Android app for those.
+- Samsung Internet and iPhone browsers can't use Bluetooth adapters; the demo car still works there.
+- In Chrome's ⋮ menu choose **Add to Home screen** to open it like an app.
+
+The web version's files are in `docs/` and are published with GitHub Pages.
+
+## Install the Android app
 
 1. On your phone, open https://github.com/Bryants26/obd2-scanner2/releases/latest and download `OBD2-Scanner.apk`
    (the GitHub Action builds it automatically on every push to `main`).

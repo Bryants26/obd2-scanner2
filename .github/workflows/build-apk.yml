@@ -24,6 +24,9 @@ jobs:
       - name: Run diagnostic engine tests
         run: ./gradlew :core:test --no-daemon
 
+      - name: Run web version tests
+        run: node --test docs/tests/core.test.mjs
+
       - name: Build APK
         run: ./gradlew :app:assembleRelease --no-daemon
 

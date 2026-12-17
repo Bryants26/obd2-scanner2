@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="description" content="Read, explain and analyze your car's check engine codes with a Bluetooth OBD2 adapter. No app install needed.">
+  <title>OBD2 Scanner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>OBD2 Scanner</h1>
+      <div id="conn-status" class="sub">Not connected</div>
+    </div>
+    <span id="conn-dot" class="dot"></span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="connect" role="tab">Connect</button>
+    <button class="tab" data-tab="codes" role="tab">Codes</button>
+    <button class="tab" data-tab="live" role="tab">Live data</button>
+    <button class="tab" data-tab="status" role="tab">Status</button>
+    <button class="tab" data-tab="log" role="tab">Log</button>
+  </nav>
+
+  <div id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-text"></span></div>
+
+  <main>
+    <!-- CONNECT -->
+    <section id="tab-connect" class="panel">
+      <div id="browser-warning" class="notice warn" hidden></div>
+
+      <h2>Connect your adapter</h2>
+      <ol class="steps">
+        <li>Plug the adapter into the car's OBD2 port (under the dashboard, driver side).</li>
+        <li>Turn the key to <b>ON</b> or start the engine.</li>
+        <li>Make sure Bluetooth is on. <b>Don't</b> pair a BLE adapter in phone Settings; Chrome finds it here.</li>
+      </ol>
+
+      <button id="btn-ble" class="btn primary big">Connect Bluetooth LE adapter</button>
+      <p class="hint">Works with BLE adapters such as Vgate iCar Pro BLE, Veepeak OBDCheck BLE, OBDLink CX and other "BLE / works with iPhone" ELM327 adapters.</p>
+
+      <div id="serial-block" hidden>
+        <button id="btn-serial" class="btn outline big">Connect Classic / paired adapter (experimental)</button>
+        <p class="hint">For Classic Bluetooth adapters paired in Settings (PIN 1234). Only available in some Chrome versions.</p>
+      </div>
+
+      <button id="btn-demo" class="btn outline big">Try the demo car</button>
+      <p class="hint">No adapter? The demo car has a few problems so you can see how everything works.</p>
+
+      <button id="btn-disconnect" class="btn grey" hidden>Disconnect</button>
+
+      <details class="help">
+        <summary>Have a cheap Classic Bluetooth adapter?</summary>
+        <p>The common blue/black "OBDII" adapters that you pair with PIN 1234 use Classic Bluetooth, which web pages
+          usually can't reach. Use the <a href="https://github.com/Bryants26/obd2-scanner2/releases/latest">Android app</a>
+          with those, or get a BLE adapter (about $20–$40).</p>
+      </details>
+      <details class="help">
+        <summary>Put it on your home screen</summary>
+        <p>In Chrome, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>. It will open like an app.</p>
+      </details>
+    </section>
+
+    <!-- CODES -->
+    <section id="tab-codes" class="panel" hidden>
+      <div class="row">
+        <button id="btn-read" class="btn primary" disabled>Read codes</button>
+        <button id="btn-clear" class="btn outline" disabled>Clear</button>
+        <button id="btn-share" class="btn outline" disabled>Share report</button>
+      </div>
+      <div id="codes-content"><p class="muted">Connect to a vehicle to read trouble codes.</p></div>
+    </section>
+
+    <!-- LIVE -->
+    <section id="tab-live" class="panel" hidden>
+      <div class="row">
+        <button id="btn-live" class="btn primary" disabled>Start live data</button>
+        <label class="toggle"><input type="radio" name="units" value="imperial" checked> °F / mph</label>
+        <label class="toggle"><input type="radio" name="units" value="metric"> °C / km/h</label>
+      </div>
+      <div id="live-content"><p class="muted">Connect to a vehicle first.</p></div>
+      <p class="hint">Tip: fuel trims above +10% or below −10% point to a lean or rich condition.</p>
+    </section>
+
+    <!-- STATUS -->
+    <section id="tab-status" class="panel" hidden>
+      <div id="status-content"><p class="muted">Connect and read codes to see vehicle status.</p></div>
+    </section>
+
+    <!-- LOG -->
+    <section id="tab-log" class="panel" hidden>
+      <p class="hint">Raw adapter traffic. Advanced: send ELM327 commands such as ATRV or 010C.</p>
+      <pre id="log" class="log"></pre>
+      <form id="raw-form" class="row">
+        <input id="raw-cmd" class="input" placeholder="e.g. 0105" autocomplete="off" autocapitalize="characters">
+        <button class="btn primary" id="btn-send" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <div id="dialog-body"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </dialog>
+
+  <footer class="foot">Information only. Have a qualified mechanic confirm before making repairs.</footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

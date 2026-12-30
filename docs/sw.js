@@ -1,5 +1,5 @@
 // Offline support: serve the latest files from the network when online, cached copies when offline.
-const CACHE = 'obd2-scanner-v1';
+const CACHE = 'obd2-scanner-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'obd-core.js', 'transports.js',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 

@@ -10,6 +10,9 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem('textSize'); if (t) document.documentElement.style.setProperty('--text-size', t + 'px'); } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="top">
@@ -17,7 +20,11 @@
       <h1>OBD2 Scanner</h1>
       <div id="conn-status" class="sub">Not connected</div>
     </div>
-    <span id="conn-dot" class="dot"></span>
+    <div class="size-ctl">
+      <button id="text-smaller" aria-label="Smaller text">A−</button>
+      <button id="text-larger" aria-label="Larger text">A+</button>
+      <span id="conn-dot" class="dot"></span>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">

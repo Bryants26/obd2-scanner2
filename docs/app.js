@@ -334,6 +334,32 @@ $('raw-form').onsubmit = async (e) => {
   try { await state.scanner.elm.sendRaw(cmd, 10000); } catch (err) { addLog('!!', err.message); }
 };
 
+// ---------------------------------------------------------------- text size
+
+const TEXT_SIZES = [17, 20, 23, 26, 30];
+const DEFAULT_TEXT_SIZE = 20;
+
+function currentTextSize() {
+  const saved = Number(localStorage.getItem('textSize'));
+  return TEXT_SIZES.includes(saved) ? saved : DEFAULT_TEXT_SIZE;
+}
+
+function applyTextSize(size) {
+  document.documentElement.style.setProperty('--text-size', size + 'px');
+  try { localStorage.setItem('textSize', String(size)); } catch (_) { /* private mode */ }
+  $('text-smaller').disabled = size === TEXT_SIZES[0];
+  $('text-larger').disabled = size === TEXT_SIZES[TEXT_SIZES.length - 1];
+}
+
+function stepTextSize(dir) {
+  const i = TEXT_SIZES.indexOf(currentTextSize());
+  applyTextSize(TEXT_SIZES[Math.max(0, Math.min(TEXT_SIZES.length - 1, i + dir))]);
+}
+
+$('text-smaller').onclick = () => stepTextSize(-1);
+$('text-larger').onclick = () => stepTextSize(1);
+applyTextSize(currentTextSize());
+
 // ---------------------------------------------------------------- startup
 
 (function init() {
